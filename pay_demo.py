@@ -5,6 +5,7 @@
 import requests
 import hashlib
 import xmltodict
+from datetime import datetime
 import time
 import random
 import string
@@ -17,7 +18,7 @@ def generate_out_trade_no():
     seeds = '1234567890'
     random_str = []
     for i in range(6):
-        random_str.append(choice(seeds))
+        random_str.append(random.choice(seeds))
     subfix =  ''.join(random_str)
 
     return datetime.now().strftime("%Y%m%d%H%M%S") + subfix
